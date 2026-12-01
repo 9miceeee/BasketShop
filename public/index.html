@@ -4,36 +4,247 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BasketShop — фирменная баскетбольная одежда 5х5</title>
-    <meta name="description" content="Магазин баскетбольной экипировки BasketShop. Игровые майки, шорты, кроссовки и аксессуары для любителей баскетбола.">
+    <title>5×5 — баскетбольная экипировка</title>
+    <meta name="description" content="Фирменная баскетбольная одежда и экипировка 5×5.">
 
-   
-
-    <!-- Канонический адрес для локальной разработки -->
-    <link rel="canonical" href="http://localhost:3000/">
-
-    <!-- Open Graph для предпросмотра ссылок -->
-    <meta property="og:title" content="BasketShop — баскетбольная экипировка">
+    <link rel="canonical" href="https://basketshop.localhost/">
+    <meta property="og:title" content="5×5 — баскетбольная экипировка">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="http://localhost:3000/">
-    <meta property="og:description" content="Одежда и экипировка для настоящих любителей баскетбола.">
-    <meta property="og:site_name" content="BasketShop">
+    <meta property="og:url" content="https://basketshop.localhost/">
+    <meta property="og:description" content="Фирменная одежда и экипировка для любителей баскетбола.">
+    <meta property="og:site_name" content="5×5">
     <meta property="og:locale" content="ru_RU">
 
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <header>
-        <h1>BasketShop: экипировка для настоящих игроков</h1>
-        <p>Фирменная одежда для тех, кто живёт баскетболом</p>
-    </header>
 
-    <main>
-        <h2>Добро пожаловать в BasketShop</h2>
-        <p>Здесь будет каталог баскетбольной одежды и экипировки.</p>
-        <p id="server-status">Проверяем подключение к серверу...</p>
-    </main>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="#home" class="logo">5<span>×</span>5</a>
 
-    <script src="/script.js"></script>
+        <nav class="main-nav">
+            <a href="#home" data-page-link="home">Главная</a>
+            <a href="#catalog" data-page-link="catalog">Каталог</a>
+            <a href="#cart" data-page-link="cart">
+                Корзина <span id="cart-count">0</span>
+            </a>
+            <a href="#orders" data-page-link="orders">Мои заказы</a>
+            <a href="#account" data-page-link="account" id="account-link">Войти</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <section class="page-section" data-page="home">
+        <div class="hero">
+            <p class="hero-label">BASKETBALL CULTURE</p>
+            <h1>ИГРАЙ<br>В СВОЁМ СТИЛЕ</h1>
+            <p>Фирменная одежда и экипировка для тех, кто живёт баскетболом.</p>
+            <a href="#catalog" class="primary-link">Перейти в каталог</a>
+        </div>
+
+        <div class="home-info">
+            <h2>Магазин 5×5</h2>
+            <p>Создано для баскетбола. Сделано для тебя.</p>
+        </div>
+    </section>
+
+    <section class="page-section" data-page="catalog" hidden>
+        <div class="section-heading">
+            <p class="eyebrow">НАШ АССОРТИМЕНТ</p>
+            <h1>Каталог товаров</h1>
+            <p id="server-status">Загружаем товары...</p>
+        </div>
+        
+<div class="catalog-controls">
+    <input
+        type="search"
+        id="product-search"
+        placeholder="Поиск товаров..."
+    >
+
+    <select id="category-filter">
+        <option value="">Все категории</option>
+        <option value="Футболки">Футболки</option>
+        <option value="Джерси">Джерси</option>
+        <option value="Шорты">Шорты</option>
+        <option value="Кроссовки">Кроссовки</option>
+        <option value="Баскетбольные мячи">Баскетбольные мячи</option>
+        <option value="Худи">Худи</option>
+    </select>
+
+    <button id="reset-filters" type="button">
+        Сбросить
+    </button>
+</div>
+
+<div id="products" class="products"></div>
+
+    </section>
+
+    <section class="page-section" data-page="cart" hidden>
+        <div class="section-heading">
+            <p class="eyebrow">ВАШ ВЫБОР</p>
+            <h1>Корзина</h1>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-summary">
+            <p id="cart-total">Итого: 0 ₽</p>
+            <button id="checkout-button" class="primary-button" type="button">
+                Оформить заказ
+            </button>
+        </div>
+    </section>
+
+    <section class="page-section" data-page="orders" hidden>
+        <div class="section-heading">
+            <p class="eyebrow">ИСТОРИЯ ПОКУПОК</p>
+            <h1>Мои заказы</h1>
+        </div>
+        <div id="orders-list"></div>
+    </section>
+
+    <section class="page-section" data-page="account" hidden>
+        <div class="section-heading">
+            <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
+            <h1>Мой аккаунт</h1>
+        </div>
+
+        <div id="auth-forms">
+
+            <div class="auth-card">
+                <h2>Вход</h2>
+                <form id="login-form">
+                    <label for="login-email">Электронная почта</label>
+                    <input id="login-email" name="email" type="email"
+                           placeholder="Введите email" required>
+
+                    <label for="login-password">Пароль</label>
+                    <input id="login-password" name="password" type="password"
+                           placeholder="Введите пароль" required>
+
+                    <button class="primary-button" type="submit">Войти</button>
+                </form>
+            </div>
+
+            <div class="auth-card">
+                <h2>Регистрация</h2>
+                <form id="register-form">
+                    <label for="register-first-name">Имя</label>
+                    <input id="register-first-name" name="firstName"
+                           type="text" placeholder="Ваше имя" required>
+
+                    <label for="register-last-name">Фамилия</label>
+                    <input id="register-last-name" name="lastName"
+                           type="text" placeholder="Ваша фамилия" required>
+
+                    <label for="register-email">Электронная почта</label>
+                    <input id="register-email" name="email" type="email"
+                           placeholder="Введите email" required>
+
+                    <label for="register-phone">Телефон</label>
+                    <input id="register-phone" name="phone" type="tel"
+                           placeholder="+7..." required>
+
+                    <label for="register-password">Пароль</label>
+                    <input id="register-password" name="password"
+                           type="password" placeholder="Придумайте пароль"
+                           required>
+
+                    <button class="primary-button" type="submit">
+                        Зарегистрироваться
+                    </button>
+                </form>
+            </div>
+
+            <p id="auth-message"></p>
+        </div>
+
+        <div id="account-info" hidden>
+            <h2>Здравствуйте, <span id="user-name"></span>!</h2>
+            <p>Email: <span id="user-email"></span></p>
+            <button id="logout-button" class="primary-button" type="button">
+                Выйти из аккаунта
+            </button>
+        </div>
+    </section>
+
+    <!-- Окно оформления заказа -->
+    <div class="modal-overlay" id="checkout-modal" hidden>
+        <div class="checkout-modal">
+            <button class="modal-close" id="close-modal" type="button">×</button>
+
+            <div id="checkout-form-container">
+                <p class="eyebrow">ПОСЛЕДНИЙ ШАГ</p>
+                <h2>Оформление заказа</h2>
+                <p class="modal-description">Заполните данные для доставки</p>
+
+                <form id="checkout-form">
+                    <label for="customer-phone">Телефон</label>
+                    <input id="customer-phone" name="phone" type="tel"
+                           placeholder="+7..." required>
+
+                    <label for="customer-city">Город</label>
+                    <input id="customer-city" type="text" required>
+
+                    <label for="customer-street">Улица</label>
+                    <input id="customer-street" type="text" required>
+
+                    <label for="customer-house">Дом</label>
+                    <input id="customer-house" type="text" required>
+
+                    <label for="customer-apartment">Квартира</label>
+                    <input id="customer-apartment" type="text">
+
+                    <label for="customer-postal-code">Почтовый индекс</label>
+                    <input id="customer-postal-code" type="text" required>
+
+                    <label for="delivery-method">Способ доставки</label>
+                    <select id="delivery-method" required>
+                        <option value="Курьер">Курьер</option>
+                        <option value="Самовывоз">Самовывоз</option>
+                    </select>
+
+                    <label for="payment-method">Способ оплаты</label>
+                    <select id="payment-method" required>
+                        <option value="При получении">При получении</option>
+                        <option value="Онлайн">Онлайн</option>
+                    </select>
+
+                    <button class="primary-button modal-submit" type="submit">
+                        Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+
+            <div id="checkout-success" hidden>
+                <div class="success-icon">✓</div>
+                <h2>Заказ оформлен!</h2>
+                <p>Спасибо за покупку в 5×5.</p>
+                <p>Ваш заказ сохранён. Вы можете посмотреть его в разделе «Мои заказы».</p>
+                <button class="primary-button" id="success-close" type="button">
+                    Продолжить покупки
+                </button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>5×5 — BASKETBALL CULTURE</p>
+    <p>© 2026 Все права защищены</p>
+</footer>
+
+<div id="toast" class="toast">
+    <span class="toast-check">✓</span>
+    <span id="toast-message">Товар добавлен в корзину</span>
+</div>
+
+<script src="/script.js"></script>
 </body>
 </html>
