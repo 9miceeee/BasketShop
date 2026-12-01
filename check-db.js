@@ -1,29 +1,28 @@
 
 require('dotenv').config();
 
-const msnodesqlv8 = require('msnodesqlv8');
+const { Client } = require('pg');
 
-const connectionString =
-  'Driver={ODBC Driver 18 for SQL Server};' +
-  'Server=tcp:127.0.0.1,1433;' +
-  'Database=BasketShop;' +
-  'Trusted_Connection=Yes;' +
-  'TrustServerCertificate=Yes;';
+const client = new Client({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
 
-console.log('Проверяем прямое подключение через ODBC Driver 18...');
+async function main() {
+  try {
+    await client.connect();
 
-msnodesqlv8.query(
-  connectionString,
-  'SELECT @@SERVERNAME AS ServerName, DB_NAME() AS DatabaseName, SUSER_SNAME() AS CurrentLogin',
-  (error, rows) => {
-    if (error) {
-      console.log('Ошибка ODBC:');
-      console.log(error.message);
-      console.log(error);
-      return;
-    }
+    const result = await client.query(
+      'SELECT COUNT(*) AS total FROM "PRODUCTS"'
+    );
 
-    console.log('ПОДКЛЮЧЕНИЕ УСПЕШНО!');
-    console.log(rows);
+    console.log('Подключение к Supabase успешно!');
+    console.log('Количество товаров:', result.rows[0].total);
+  } catch (error) {
+    console.error('Ошибка подключения:', error.message);
+  } finally {
+    await client.end();
   }
-);
+}
+
+main();
